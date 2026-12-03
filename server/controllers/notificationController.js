@@ -44,7 +44,7 @@ const getNotifications = async (req, res) => {
             hasMore: skip + notifications.length < totalCount,
         });
     } catch (error) {
-        console.error("Get notifications error:", error);
+        console.error("Get notifications error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not load notifications" });
     }
 };
@@ -74,7 +74,7 @@ const markNotificationRead = async (req, res) => {
         }
         return res.status(200).json({ success: true, notification });
     } catch (error) {
-        console.error("Mark notification read error:", error);
+        console.error("Mark notification read error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not update notification" });
     }
 };
@@ -115,7 +115,7 @@ const createAnnouncement = async (req, res) => {
         });
         return res.status(201).json({ success: true, notifiedEmployees: employees.length });
     } catch (error) {
-        console.error("Create HR announcement error:", error);
+        console.error("Create HR announcement error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not send HR announcement" });
     } finally {
         if (session) await session.endSession();

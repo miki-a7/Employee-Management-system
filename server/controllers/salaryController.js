@@ -109,7 +109,7 @@ const getPayrollPreview = async (req, res) => {
         if (error instanceof RequestError) {
             return res.status(error.status).json({ success: false, error: error.message });
         }
-        console.error("Payroll preview error:", error);
+        console.error("Payroll preview error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not load employee salary" });
     }
 };
@@ -132,7 +132,7 @@ const checkPayroll = async (req, res) => {
             transactionReference: existingPayment?.transactionReference || null,
         });
     } catch (error) {
-        console.error("Payroll duplicate check error:", error);
+        console.error("Payroll duplicate check error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not check the selected payroll period" });
     }
 };
@@ -229,7 +229,7 @@ const processPayroll = async (req, res) => {
                 error: "Payroll has already been processed for this employee and period",
             });
         }
-        console.error("Payroll processing error:", error);
+        console.error("Payroll processing error:", error.name || "Error", error.code || "");
         if (error.codeName === "IllegalOperation" && /transaction/i.test(error.message)) {
             return res.status(503).json({
                 success: false,
@@ -254,7 +254,7 @@ const getEmployeeSalaryHistory = async (req, res) => {
             .sort({ creditedAt: -1, createdAt: -1 });
         return res.status(200).json({ success: true, salary });
     } catch (error) {
-        console.error("Employee salary history error:", error);
+        console.error("Employee salary history error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not load salary history" });
     }
 };
@@ -298,7 +298,7 @@ const getAdminSalaryHistory = async (req, res) => {
         }));
         return res.status(200).json({ success: true, salary: salaryWithAudit });
     } catch (error) {
-        console.error("Admin salary history error:", error);
+        console.error("Admin salary history error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not load salary history" });
     }
 };
@@ -381,7 +381,7 @@ const reversePayroll = async (req, res) => {
         if (error instanceof RequestError) {
             return res.status(error.status).json({ success: false, error: error.message });
         }
-        console.error("Payroll reversal error:", error);
+        console.error("Payroll reversal error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Payroll reversal failed; no changes were recorded" });
     } finally {
         await session.endSession();

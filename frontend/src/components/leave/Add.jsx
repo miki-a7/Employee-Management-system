@@ -1,7 +1,7 @@
  import React, { useState } from 'react'; // Added React import
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/authContext';
-import axios from 'axios';
+import axios from "../../utils/apiClient.js";
 
 const AddLeave = () => {
     const { user } = useAuth();
@@ -23,7 +23,7 @@ const AddLeave = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const response = await axios.post(`http://localhost:5000/api/leave/add`,  
+            const response = await axios.post(`/api/leave/add`,
                 {
                 userId: user._id,   
                 leaveType: leave.leaveType,

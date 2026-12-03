@@ -2,9 +2,8 @@
    import React,{ useState } from 'react'
      import { useNavigate } from 'react-router-dom'
    import { useAuth } from '../../context/authContext'
-import axios from 'axios'
+import axios from "../../utils/apiClient.js";
 
-   
 const Setting = () => {
 const navigate=useNavigate();
 const{user}=useAuth();
@@ -31,7 +30,7 @@ const [error,setError]=useState(null);
           }else{
             try{
                 const response=await axios.put(
-                   "http://localhost:5000/api/setting/change-password" ,
+                   "/api/setting/change-password" ,
                    setting,
                    {
   headers: {

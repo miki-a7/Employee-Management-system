@@ -1,7 +1,7 @@
  import React, { useCallback, useEffect, useState } from "react";
 import SummaryCard from "./SummaryCard";
 import { FaUsers, FaBuilding, FaMoneyBillWave, FaHourglassHalf, FaCheckCircle, FaTimesCircle } from "react-icons/fa";
- import axios from "axios";
+ import axios from "../../utils/apiClient.js";
 
 const AdminSummary = () => {
      const [summary, setSummary] = useState(null);
@@ -9,7 +9,7 @@ const AdminSummary = () => {
 
      const fetchSummary = useCallback(async () => {
          try {
-             const response = await axios.get("http://localhost:5000/api/dashboard/summary", {
+             const response = await axios.get("/api/dashboard/summary", {
                  headers: {
                      Authorization: `Bearer ${localStorage.getItem("token")}`,
                  },

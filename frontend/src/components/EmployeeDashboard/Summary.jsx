@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { FaUser } from 'react-icons/fa'
-import axios from "axios";
+import axios from "../../utils/apiClient.js";
 import { useAuth } from "../../context/authContext";
 import Notifications from "./Notifications";
 
@@ -12,7 +12,7 @@ const SummaryCard=()=>{
     useEffect(() => {
         const fetchEmployee = async () => {
             try {
-                const response = await axios.get(`http://localhost:5000/api/employee/${user._id}`, {
+                const response = await axios.get(`/api/employee/${user._id}`, {
                     headers: {
                         Authorization: `Bearer ${localStorage.getItem("token")}`,
                     },

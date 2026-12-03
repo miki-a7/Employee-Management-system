@@ -174,7 +174,7 @@ const getAdminAttendance = async (req, res) => {
         if (error instanceof AttendanceRequestError) {
             return res.status(error.status).json({ success: false, error: error.message });
         }
-        console.error("Get admin attendance error:", error);
+        console.error("Get admin attendance error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not load attendance monitoring data" });
     }
 };
@@ -184,7 +184,7 @@ const getAttendanceSettingsForAdmin = async (req, res) => {
         const settings = await getAttendanceSettings();
         return res.status(200).json({ success: true, settings });
     } catch (error) {
-        console.error("Get attendance settings error:", error);
+        console.error("Get attendance settings error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not load attendance settings" });
     }
 };
@@ -243,7 +243,7 @@ const updateAttendanceSettings = async (req, res) => {
         }).save();
         return res.status(200).json({ success: true, settings });
     } catch (error) {
-        console.error("Update attendance settings error:", error);
+        console.error("Update attendance settings error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not save attendance settings" });
     }
 };
@@ -290,14 +290,14 @@ const getEmployeeTodayAttendance = async (req, res) => {
         if (error instanceof AttendanceRequestError) {
             return res.status(error.status).json({ success: false, error: error.message });
         }
-        console.error("Get employee attendance error:", error);
+        console.error("Get employee attendance error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not load today's attendance" });
     }
 };
 
 const getEmployeeAttendanceHistory = async (req, res) => {
     const settings = await getAttendanceSettings().catch((error) => {
-        console.error("Load attendance settings for history error:", error);
+        console.error("Load attendance settings for history error:", error.name || "Error", error.code || "");
         return null;
     });
     if (!settings) {
@@ -339,7 +339,7 @@ const getEmployeeAttendanceHistory = async (req, res) => {
         if (error instanceof AttendanceRequestError) {
             return res.status(error.status).json({ success: false, error: error.message });
         }
-        console.error("Get employee attendance history error:", error);
+        console.error("Get employee attendance history error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not load attendance history" });
     }
 };
@@ -425,7 +425,7 @@ const clockIn = async (req, res) => {
         if (error.code === 11000) {
             return res.status(409).json({ success: false, error: "You have already clocked in today" });
         }
-        console.error("Attendance clock-in error:", error);
+        console.error("Attendance clock-in error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not record clock-in" });
     } finally {
         if (session) await session.endSession();
@@ -488,7 +488,7 @@ const clockOut = async (req, res) => {
         if (error instanceof AttendanceRequestError) {
             return res.status(error.status).json({ success: false, error: error.message });
         }
-        console.error("Attendance clock-out error:", error);
+        console.error("Attendance clock-out error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not record clock-out" });
     } finally {
         if (session) await session.endSession();
@@ -582,7 +582,7 @@ const requestAttendanceCorrection = async (req, res) => {
         if (error instanceof AttendanceRequestError) {
             return res.status(error.status).json({ success: false, error: error.message });
         }
-        console.error("Attendance correction request error:", error);
+        console.error("Attendance correction request error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not submit attendance correction request" });
     } finally {
         if (session) await session.endSession();
@@ -676,7 +676,7 @@ const reviewAttendanceCorrection = async (req, res) => {
         if (error instanceof AttendanceRequestError) {
             return res.status(error.status).json({ success: false, error: error.message });
         }
-        console.error("Review attendance correction error:", error);
+        console.error("Review attendance correction error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not review attendance correction" });
     } finally {
         if (session) await session.endSession();
@@ -697,7 +697,7 @@ const getAttendanceAudit = async (req, res) => {
             .sort({ createdAt: -1 });
         return res.status(200).json({ success: true, audit });
     } catch (error) {
-        console.error("Get attendance audit error:", error);
+        console.error("Get attendance audit error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Could not load attendance audit trail" });
     }
 };

@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import axios from "axios";
+import axios from "../../utils/apiClient.js";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { fetchdepartments } from "../../utils/EmployeeHelper";
 
-const api = "http://localhost:5000/api";
+const api = "/api";
 const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const statuses = ["All", "Present", "Absent", "Late", "Incomplete", "On Leave", "Not Clocked In", "Non-working day", "Upcoming"];
 

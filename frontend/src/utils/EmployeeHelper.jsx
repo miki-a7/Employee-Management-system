@@ -1,5 +1,5 @@
  import DepartmentList from "../components/dashboard/department/DepartmentList";
-import axios from "axios";
+import axios from "../utils/apiClient.js";
 import { useNavigate } from "react-router-dom";
  export const columns = [
     {
@@ -49,7 +49,7 @@ import { useNavigate } from "react-router-dom";
   export const fetchdepartments = async () => {
             let  departments
             try {
-                const response = await axios.get('http://localhost:5000/api/department', {
+                const response = await axios.get('/api/department', {
                     headers: {
                         "Authorization": `Bearer ${localStorage.getItem('token')}`,
                     },
@@ -69,7 +69,7 @@ import { useNavigate } from "react-router-dom";
 
 export const getEmployees = async (id) => {
     try {
-        const response = await axios.get(`http://localhost:5000/api/employee/department/${id}`, {
+        const response = await axios.get(`/api/employee/department/${id}`, {
             headers: {
                 "Authorization": `Bearer ${localStorage.getItem('token')}`,
             },

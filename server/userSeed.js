@@ -1,4 +1,5 @@
 
+import "dotenv/config";
 import User from "./models/User.js";
 import bcrypt from "bcrypt";
 import connectToDatabase from "./db/db.js";
@@ -30,6 +31,6 @@ const seedAdmin = async () => {
 }
 
 seedAdmin().catch((error) => {
-    console.error("Failed to seed admin account:", error);
+    console.error("Failed to seed admin account:", error.name || "Error", error.code || "");
     process.exitCode = 1;
 });

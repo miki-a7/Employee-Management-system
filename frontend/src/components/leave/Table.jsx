@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import axios from "axios";
+import axios from "../../utils/apiClient.js";
 import { useSearchParams } from "react-router-dom";
 
 const statuses = ["All", "Pending", "Approved", "Rejected"];
@@ -17,7 +17,7 @@ const Table = () => {
     useEffect(() => {
         const fetchLeaves = async () => {
             try {
-                const response = await axios.get("http://localhost:5000/api/leave", {
+                const response = await axios.get("/api/leave", {
                     headers: {
                         Authorization: `Bearer ${localStorage.getItem("token")}`,
                     },
@@ -58,7 +58,7 @@ const Table = () => {
         setUpdatingLeaveId(leaveId);
         try {
             const response = await axios.patch(
-                `http://localhost:5000/api/leave/${leaveId}/status`,
+                `/api/leave/${leaveId}/status`,
                 { status: nextStatus },
                 {
                     headers: {

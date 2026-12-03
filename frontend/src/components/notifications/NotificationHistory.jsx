@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import axios from "axios";
+import axios from "../../utils/apiClient.js";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/authContext";
 
@@ -19,7 +19,7 @@ const NotificationHistory = () => {
     const loadNotifications = useCallback(async (skip = 0, append = false) => {
         if (append) setLoadingMore(true);
         try {
-            const response = await axios.get("http://localhost:5000/api/notifications", {
+            const response = await axios.get("/api/notifications", {
                 headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
                 params: { limit: 50, skip },
             });
@@ -48,7 +48,7 @@ const NotificationHistory = () => {
         if (!notification.readAt) {
             try {
                 await axios.put(
-                    `http://localhost:5000/api/notifications/${notification._id}/read`,
+                    `/api/notifications/${notification._id}/read`,
                     {},
                     { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
                 );
@@ -76,7 +76,7 @@ const NotificationHistory = () => {
         setSuccessMessage("");
         try {
             const response = await axios.post(
-                "http://localhost:5000/api/notifications/announcement",
+                "/api/notifications/announcement",
                 announcement,
                 { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
             );

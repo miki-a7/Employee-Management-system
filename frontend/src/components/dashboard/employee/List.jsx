@@ -2,8 +2,8 @@
  import { Link } from 'react-router-dom'
 import { EmployeeButtons, columns } from '../../../utils/EmployeeHelper.jsx'
 import DataTable from 'react-data-table-component'
-import axios from 'axios'
-
+import axios from "../../../utils/apiClient.js";
+import { getImageUrl } from "../../../utils/apiClient.js";
 
 const List = () => {
 
@@ -15,7 +15,7 @@ const[filteredEmployee,setFilteredEmployees]=useState([])
       if (!window.confirm("Delete this employee and their related leave and salary records?")) return
 
       try {
-          const response = await axios.delete(`http://localhost:5000/api/employee/${id}`, {
+          const response = await axios.delete(`/api/employee/${id}`, {
               headers: {
                   Authorization: `Bearer ${localStorage.getItem("token")}`,
               },
@@ -36,7 +36,7 @@ const[filteredEmployee,setFilteredEmployees]=useState([])
   const fetchEmployees = useCallback(async () => {
              setemploading(true)
             try {
-                const response = await axios.get('http://localhost:5000/api/employee', {
+                const response = await axios.get('/api/employee', {
                     headers: {
                         "Authorization": `Bearer ${localStorage.getItem('token')}`,
                     },
@@ -50,7 +50,7 @@ const[filteredEmployee,setFilteredEmployees]=useState([])
                         name: emp.userId?.name || "Unknown",
                         dob: emp.dob ? new Date(emp.dob).toDateString() : "N/A",
                         profileImage: emp.userId?.profileImage
-                            ? <img width={40} className="w-12 h-12 object-cover rounded-md" src={`http://localhost:5000/${emp.userId.profileImage}`} alt="" />
+                            ? <img width={40} className="w-12 h-12 object-cover rounded-md" src={getImageUrl(emp.userId.profileImage)} alt="" />
                             : "N/A",
                         action:(<EmployeeButtons Id={emp._id} onDelete={handleDelete} />),
                     }));

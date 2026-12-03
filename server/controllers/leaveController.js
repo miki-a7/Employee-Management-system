@@ -29,7 +29,7 @@ export const addLeave = async (req, res) => {
         await newLeave.save();
         return res.status(200).json({ success: true });
     } catch (error) {
-        console.error("Add leave error:", error);
+        console.error("Add leave error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "leave add server error" });
     }
 };
@@ -59,7 +59,7 @@ export const getAllLeaves = async (req, res) => {
 
         return res.status(200).json({ success: true, leaves: populatedLeaves });
     } catch (error) {
-        console.error("Get all leaves error:", error);
+        console.error("Get all leaves error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Failed to fetch leaves" });
     }
 };
@@ -82,7 +82,7 @@ export const getLeaves = async (req, res) => {
         }).sort({ appliedAt: -1 });
         return res.status(200).json({ success: true, leaves });
     } catch (error) {
-        console.error("Get leaves error:", error);
+        console.error("Get leaves error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Failed to fetch leaves" });
     }
 };
@@ -134,7 +134,7 @@ export const updateLeaveStatus = async (req, res) => {
         if (error instanceof LeaveStatusError) {
             return res.status(error.status).json({ success: false, error: error.message });
         }
-        console.error("Update leave status error:", error);
+        console.error("Update leave status error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Failed to update leave status" });
     } finally {
         if (session) await session.endSession();

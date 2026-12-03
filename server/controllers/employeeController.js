@@ -7,23 +7,56 @@ import Salary from "../models/Salary.js";
 import Attendance from "../models/Attendance.js";
 import multer from "multer";
 import path from "path";
+import { mkdirSync } from "node:fs";
 import mongoose from "mongoose";
-
 import Department from "../models/Department.js";
+import { uploadsDirectory } from "../config/paths.js";
+import { isCloudinaryConfigured, uploadEmployeeImage } from "../services/cloudinaryService.js";
 
-const storage=multer.diskStorage({
-    destination:(req, file, cb)=>{
-        cb(null, 'public/uploads')
-    },
-
-filename:(req, file, cb)=>{
-    cb(null, Date.now() + path.extname(file.originalname) )
-
+if (!isCloudinaryConfigured) {
+    mkdirSync(uploadsDirectory, { recursive: true });
 }
 
-})
+const storage = isCloudinaryConfigured
+    ? multer.memoryStorage()
+    : multer.diskStorage({
+        destination: uploadsDirectory,
+        filename: (req, file, callback) => {
+            callback(null, `${Date.now()}${path.extname(file.originalname)}`);
+        },
+    });
 
-const upload= multer({storage:storage})
+const allowedImageTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
+const upload = multer({
+    storage,
+    limits: { fileSize: 5 * 1024 * 1024 },
+    fileFilter: (req, file, callback) => {
+        if (!allowedImageTypes.has(file.mimetype)) {
+            const error = new Error("Upload a JPG, PNG, or WebP image.");
+            error.status = 400;
+            callback(error);
+            return;
+        }
+        callback(null, true);
+    },
+});
+
+const storeEmployeeImage = async (req, res, next) => {
+    if (!req.file || !isCloudinaryConfigured) {
+        next();
+        return;
+    }
+
+    try {
+        const uploadedImage = await uploadEmployeeImage(req.file.buffer);
+        req.file.filename = uploadedImage.secure_url;
+        req.file.path = uploadedImage.secure_url;
+        next();
+    } catch (error) {
+        console.error("Cloudinary employee image upload failed:", error.name);
+        res.status(502).json({ success: false, error: "Employee image upload failed" });
+    }
+};
 
 const addEmployee=async ( req,res)=>{
 let savedUser;
@@ -122,17 +155,17 @@ if(savedUser){
        }else{
            const cleanupResult=await User.deleteOne({_id:savedUser._id})
            if(cleanupResult.deletedCount!==1){
-               console.error("Failed to remove user after employee creation failed", savedUser._id)
+               console.error("Failed to remove user after employee creation failed.")
            }
        }
    }catch(cleanupError){
-       console.error("Failed to remove user after employee creation failed", cleanupError)
+       console.error("Failed to remove user after employee creation failed:", cleanupError.name || "Error")
    }
 }
 if(error.code===11000){
    return res.status(409).json({success:false, error:"Employee ID already exists"})
 }
-console.error("Add employee error:", error)
+console.error("Add employee error:", error.name || "Error", error.code || "")
     return res.status(500).json({success:false, error:"server error in adding employee"})
 }
 }
@@ -148,17 +181,27 @@ const getEmployees=async (req,res)=>{
 }
 const getEmployee=async (req,res)=>{
     const {id}=req.params;
+    if (!mongoose.isValidObjectId(id)) {
+        return res.status(400).json({ success: false, error: "Invalid employee ID" });
+    }
      try{
         let employee;
-           employee=await Employee.findById({_id:id}).populate('userId',{password:0}).populate("department")
+           employee=await Employee.findById(id).populate('userId',{password:0}).populate("department")
         if(!employee){
  employee=await Employee.findOne({userId:id})
 .populate('userId',{password:0})
 .populate("department")
         }
+        if (!employee) {
+            return res.status(404).json({ success: false, error: "Employee not found" });
+        }
+        const employeeUserId = employee.userId?._id || employee.userId;
+        if (req.user.role !== "admin" && String(employeeUserId) !== String(req.user._id)) {
+            return res.status(403).json({ success: false, error: "Employee access required" });
+        }
         return res.status(200).json({success:true,  employee})
     }catch(error){
-        console.error("get employee error",error)
+        console.error("Get employee error:", error.name || "Error", error.code || "")
         return res.status(500).json({success:false,  error:"get  employees server error"})
     }
 }
@@ -222,7 +265,7 @@ if(!updateEmployee){
 return res.status(200).json({success:true, message:"employee update"})
 
 }catch(error){
-    console.error("Update employee error:", error)
+    console.error("Update employee error:", error.name || "Error", error.code || "")
     if(error.code===11000){
         return res.status(409).json({success:false, error:"Employee ID already exists"})
     }
@@ -277,9 +320,9 @@ const deleteEmployee = async (req, res) => {
 
         return res.status(200).json({ success: true, message: "Employee deleted" });
     } catch (error) {
-        console.error("Delete employee error:", error);
+        console.error("Delete employee error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Failed to delete employee" });
     }
 }
 
-export {addEmployee, upload,getEmployees,getEmployee,updateEmployee,fetchEmployeesByDepId,deleteEmployee}
+export {addEmployee, upload, storeEmployeeImage, getEmployees,getEmployee,updateEmployee,fetchEmployeesByDepId,deleteEmployee}

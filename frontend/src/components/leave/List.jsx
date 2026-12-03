@@ -1,7 +1,7 @@
   import { useEffect, useState } from 'react'
   import { Link } from 'react-router-dom'
 import DataTable from 'react-data-table-component'
-import axios from 'axios'
+import axios from "../../utils/apiClient.js";
 import { useAuth } from '../../context/authContext'
  
 const List = () => {
@@ -13,7 +13,7 @@ const [leaves,setLeaves]=useState([])
 
         const fetchLeaves = async () => {
             try {
-                const response = await axios.get(`http://localhost:5000/api/leave/${user._id}`, { 
+                const response = await axios.get(`/api/leave/${user._id}`, {
                      
                     headers: {
                         "Authorization": `Bearer ${localStorage.getItem('token')}`,

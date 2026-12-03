@@ -1,4 +1,4 @@
- import axios from "axios";
+ import axios from "../utils/apiClient.js";
 import React, { createContext, useContext, useEffect, useState } from "react";
 
 const UserContext = createContext();
@@ -12,7 +12,7 @@ const AuthContext = ({ children }) => {
             const token = localStorage.getItem('token');
             if (token) {
                 try {
-                    const response = await axios.get('http://localhost:5000/api/auth/verify', {
+                    const response = await axios.get('/api/auth/verify', {
                         headers: {
                             "Authorization": `Bearer ${token}`
                         }

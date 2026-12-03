@@ -1,6 +1,6 @@
  import React, { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import axios from 'axios'
+import axios from "../../utils/apiClient.js";
 
 const Detail = () => {
     const { id } = useParams()
@@ -15,7 +15,7 @@ const Detail = () => {
             setError(null)
             try {
                 // Try to fetch leave detail
-                const response = await axios.get(`http://localhost:5000/api/leave/detail/${id}`, {
+                const response = await axios.get(`/api/leave/detail/${id}`, {
                     headers: {
                         "Authorization": `Bearer ${localStorage.getItem('token')}`,
                     },

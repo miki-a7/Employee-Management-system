@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
-import axios from "axios";
+import axios from "../../../utils/apiClient.js";
 import { useAuth } from "../../../context/authContext";
 
 const formatCurrency = (amount) =>
@@ -23,8 +23,8 @@ const View = () => {
 
     const fetchSalaries = useCallback(async () => {
         const endpoint = user?.role === "employee"
-            ? "http://localhost:5000/api/salary/history/me"
-            : `http://localhost:5000/api/salary/${id}`;
+            ? "/api/salary/history/me"
+            : `/api/salary/${id}`;
         try {
             const response = await axios.get(endpoint, {
                 headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
@@ -59,7 +59,7 @@ const View = () => {
         setErrorMessage("");
         try {
             await axios.post(
-                `http://localhost:5000/api/salary/${salary._id}/reverse`,
+                `/api/salary/${salary._id}/reverse`,
                 { reason: reason.trim() },
                 { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
             );

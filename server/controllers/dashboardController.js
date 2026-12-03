@@ -43,7 +43,7 @@ export const getDashboardSummary = async (req, res) => {
             },
         });
     } catch (error) {
-        console.error("Get dashboard summary error:", error);
+        console.error("Get dashboard summary error:", error.name || "Error", error.code || "");
         return res.status(500).json({ success: false, error: "Failed to fetch dashboard summary" });
     }
 };

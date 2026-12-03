@@ -2,7 +2,7 @@
 
 import express from 'express'
 import authMiddleware from "../middleware/authMiddleware.js"
-import { addEmployee,upload,getEmployees,getEmployee,updateEmployee,fetchEmployeesByDepId,deleteEmployee } from '../controllers/employeeController.js'
+import { addEmployee,upload,storeEmployeeImage,getEmployees,getEmployee,updateEmployee,fetchEmployeesByDepId,deleteEmployee } from '../controllers/employeeController.js'
 
 const router=express.Router()
 
@@ -13,11 +13,11 @@ const requireAdmin = (req, res, next) => {
     next();
 };
 
-router.get('/', authMiddleware, getEmployees)
-router.post('/add', authMiddleware, upload.single('image'), addEmployee)
+router.get('/', authMiddleware, requireAdmin, getEmployees)
+router.post('/add', authMiddleware, requireAdmin, upload.single('image'), storeEmployeeImage, addEmployee)
 router.delete('/:id', authMiddleware, requireAdmin, deleteEmployee)
  router.get('/:id', authMiddleware,  getEmployee)
 router.put('/:id', authMiddleware, requireAdmin, updateEmployee)
-router.get('/department/:id', authMiddleware,  fetchEmployeesByDepId) 
+router.get('/department/:id', authMiddleware, requireAdmin, fetchEmployeesByDepId)
 
 export default router;

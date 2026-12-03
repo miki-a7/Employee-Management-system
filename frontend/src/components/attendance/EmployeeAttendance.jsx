@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import axios from "axios";
+import axios from "../../utils/apiClient.js";
 
-const api = "http://localhost:5000/api";
+const api = "/api";
 
 const monthInTimezone = (timezone) => {
     const parts = new Intl.DateTimeFormat("en-US", {

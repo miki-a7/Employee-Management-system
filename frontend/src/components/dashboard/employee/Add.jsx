@@ -1,6 +1,6 @@
  import { fetchdepartments } from '../../../utils/EmployeeHelper'
 import React,{ useState , useEffect} from 'react'
-import axios from 'axios'
+import axios from "../../../utils/apiClient.js";
 import { useNavigate } from 'react-router-dom'
 
 const Add = () => {
@@ -36,7 +36,7 @@ const Add = () => {
         })
 
         try {
-            const response = await axios.post("http://localhost:5000/api/employee/add", formDataObj, {
+            const response = await axios.post("/api/employee/add", formDataObj, {
                 headers: {
                     "Authorization": `Bearer ${localStorage.getItem('token')}`,
                     "Content-Type": "multipart/form-data"

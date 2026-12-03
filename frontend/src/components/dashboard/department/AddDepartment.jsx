@@ -1,6 +1,6 @@
  import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import axios from "../../../utils/apiClient.js";
 
 
 const AddDepartment = () => {
@@ -18,7 +18,7 @@ const AddDepartment = () => {
 const handleSubmit= async(e)=>{
     e.preventDefault()
     try{
-const response=await axios.post("http://localhost:5000/api/department/add",department,{
+const response=await axios.post("/api/department/add",department,{
     headers:{
 "Authorization":`Bearer ${localStorage.getItem('token')}`
     }

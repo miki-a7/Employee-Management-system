@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import axios from "axios";
+import axios from "../../../utils/apiClient.js";
 import { fetchdepartments } from "../../../utils/EmployeeHelper";
 
 const currentPeriod = () => {
@@ -48,7 +48,7 @@ const Add = () => {
             try {
                 const [departmentData, employeeResponse] = await Promise.all([
                     fetchdepartments(),
-                    axios.get("http://localhost:5000/api/employee", requestConfig),
+                    axios.get("/api/employee", requestConfig),
                 ]);
                 if (!cancelled) {
                     setDepartments(departmentData || []);
@@ -78,7 +78,7 @@ const Add = () => {
         setPreviewStatus("loading");
         setLoadingPreview(true);
         setErrorMessage("");
-        axios.get(`http://localhost:5000/api/salary/payroll/employee/${salary.employeeId}`, requestConfig)
+        axios.get(`/api/salary/payroll/employee/${salary.employeeId}`, requestConfig)
             .then((response) => {
                 if (!cancelled) {
                     const amounts = {
@@ -115,7 +115,7 @@ const Add = () => {
 
         let cancelled = false;
         setDuplicateStatus("checking");
-        axios.get("http://localhost:5000/api/salary/payroll/check", {
+        axios.get("/api/salary/payroll/check", {
             ...requestConfig,
             params: { employeeId: salary.employeeId, salaryPeriod: salary.salaryPeriod },
         })
@@ -184,7 +184,7 @@ const Add = () => {
 
         setLoading(true);
         try {
-            const response = await axios.post("http://localhost:5000/api/salary/process", {
+            const response = await axios.post("/api/salary/process", {
                 employeeId: salary.employeeId,
                 salaryPeriod: salary.salaryPeriod,
                 payDate: salary.payDate,

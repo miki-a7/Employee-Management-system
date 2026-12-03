@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import axios from "axios";
+import axios from "../../utils/apiClient.js";
 import { Link, useNavigate } from "react-router-dom";
 
 const Notifications = () => {
@@ -10,7 +10,7 @@ const Notifications = () => {
 
     const loadNotifications = useCallback(async () => {
         try {
-            const response = await axios.get("http://localhost:5000/api/notifications?limit=10", {
+            const response = await axios.get("/api/notifications?limit=10", {
                 headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
             });
             setNotifications(response.data.notifications || []);
@@ -30,7 +30,7 @@ const Notifications = () => {
     const markAsRead = async (notificationId) => {
         try {
             await axios.put(
-                `http://localhost:5000/api/notifications/${notificationId}/read`,
+                `/api/notifications/${notificationId}/read`,
                 {},
                 { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
             );

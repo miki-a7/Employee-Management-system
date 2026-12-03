@@ -245,7 +245,7 @@ const runAttendanceAlertSweep = async (now = new Date()) => {
             });
         } catch (error) {
             if (error.code !== 11000) {
-                console.error(`Attendance alert sweep failed for employee ${employee._id}:`, error);
+                console.error("Attendance alert sweep failed:", error.name || "Error", error.code || "");
             }
         } finally {
             await session.endSession();
@@ -258,7 +258,7 @@ const runAttendanceAlertSweep = async (now = new Date()) => {
 const startAttendanceAlertScheduler = () => {
     const run = () => {
         runAttendanceAlertSweep().catch((error) => {
-            console.error("Attendance alert scheduler failed:", error);
+            console.error("Attendance alert scheduler failed:", error.name || "Error", error.code || "");
         });
     };
     const interval = setInterval(run, 60_000);

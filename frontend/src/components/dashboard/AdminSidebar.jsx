@@ -1,5 +1,5 @@
  import React, { useEffect, useState } from "react";
- import axios from "axios";
+ import axios from "../../utils/apiClient.js";
 import { NavLink } from "react-router-dom";
  import {FaTachometerAlt, FaBuilding, FaCalendarAlt, FaCalendarCheck, FaBell, FaCogs, FaMoneyBillWave, FaUsers} from 'react-icons/fa';
 
@@ -10,7 +10,7 @@ const AdminSidebar=({ isOpen, onClose })=>{
      let active = true;
      const loadUnreadCount = async () => {
          try {
-             const response = await axios.get("http://localhost:5000/api/notifications?limit=1", {
+             const response = await axios.get("/api/notifications?limit=1", {
                  headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
              });
              if (active) setUnreadCount(response.data.unreadCount || 0);

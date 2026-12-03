@@ -1,6 +1,6 @@
   import { fetchdepartments } from '../../../utils/EmployeeHelper'
  import React,{ useState , useEffect} from 'react'
- import axios from 'axios'
+ import axios from "../../../utils/apiClient.js";
  import { useParams } from 'react-router-dom'
  import { useNavigate } from 'react-router-dom'
  
@@ -26,7 +26,7 @@
         const fetchEmployee = async () => {
              
             try {
-                const response = await axios.get(`http://localhost:5000/api/employee/${id}`, {
+                const response = await axios.get(`/api/employee/${id}`, {
                     headers: {
                         "Authorization": `Bearer ${localStorage.getItem('token')}`,
                     },
@@ -64,7 +64,7 @@
          e.preventDefault()
          setLoading(true)
          try {
-             const response = await axios.put(`http://localhost:5000/api/employee/${id}`, employee, {
+             const response = await axios.put(`/api/employee/${id}`, employee, {
                  headers: {
                      "Authorization": `Bearer ${localStorage.getItem('token')}`,
                      "Content-Type": "application/json"

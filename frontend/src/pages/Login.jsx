@@ -1,5 +1,5 @@
 
-import  axios from "axios";
+import axios from "../utils/apiClient.js";
 import React, { useState } from "react";
  import {useAuth} from "../context/authContext.jsx"
 import { useNavigate } from "react-router-dom";
@@ -18,7 +18,7 @@ const navigate=useNavigate()
          
 try{
 const response=await axios.post(
-    "http://localhost:5000/api/auth/login",{email,password}
+    "/api/auth/login",{email,password}
 );
  if(response.data.success){
    login(response.data.user)

@@ -4,9 +4,16 @@ import { addDepartment, getDepartments, deleteDepartment, getDepartment,updateDe
 
 const router=express.Router()
 
-router.get('/', authMiddleware, getDepartments)
-router.post('/add', authMiddleware, addDepartment)
-router.get('/:id', authMiddleware, getDepartment)
-router.put('/:id', authMiddleware, updateDepartment)
-router.delete('/:id', authMiddleware, deleteDepartment)
+const requireAdmin = (req, res, next) => {
+    if (req.user.role !== "admin") {
+        return res.status(403).json({ success: false, error: "Admin access required" });
+    }
+    next();
+};
+
+router.get('/', authMiddleware, requireAdmin, getDepartments)
+router.post('/add', authMiddleware, requireAdmin, addDepartment)
+router.get('/:id', authMiddleware, requireAdmin, getDepartment)
+router.put('/:id', authMiddleware, requireAdmin, updateDepartment)
+router.delete('/:id', authMiddleware, requireAdmin, deleteDepartment)
 export default router;
