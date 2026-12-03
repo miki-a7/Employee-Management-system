@@ -1,0 +1,8 @@
+ @import "tailwindcss";
+
+ @layer base {
+   select,
+   select option {
+     font-size: clamp(0.75rem, 3.5vw, 0.875rem);
+   }
+ }
