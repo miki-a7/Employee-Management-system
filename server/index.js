@@ -93,6 +93,8 @@ const startServer = async () => {
 };
 
 startServer().catch((error) => {
-    console.error("Server startup failed:", error.name || "Error");
-    process.exitCode = 1;
+    console.error("Server startup failed:", error);
+    console.error("Error message:", error.message);
+    console.error("Error stack:", error.stack);
+    process.exit(1);
 });
