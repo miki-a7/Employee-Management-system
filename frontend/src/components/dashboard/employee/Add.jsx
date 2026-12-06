@@ -20,7 +20,15 @@ const Add = () => {
     const handleChange = (e) => {
         const { name, value, files } = e.target
         if (name === "image") {
-            setFormData((prevData) => ({ ...prevData, [name]: files[0] }))
+            setFormData((prevData) => {
+                const nextData = { ...prevData }
+                if (files?.[0]) {
+                    nextData.image = files[0]
+                } else {
+                    delete nextData.image
+                }
+                return nextData
+            })
         } else {
             setFormData((prevData) => ({ ...prevData, [name]: value }))
         }
@@ -31,15 +39,14 @@ const Add = () => {
         setLoading(true)
 
         const formDataObj = new FormData()
+
         Object.keys(formData).forEach((key) => {
             formDataObj.append(key, formData[key])
         })
-
         try {
             const response = await axios.post("/api/employee/add", formDataObj, {
                 headers: {
                     "Authorization": `Bearer ${localStorage.getItem('token')}`,
-                    "Content-Type": "multipart/form-data"
                 }
             })
             if (response.data.success) {
@@ -222,7 +229,7 @@ const Add = () => {
                         type="file" 
                         name='image'  
                         onChange={handleChange}
-                        accept='image/*' 
+                        accept='image/jpeg,image/png,image/webp'
                         className='mt-1 p-2 block w-full border border-gray-300 rounded-md'
                     />
                 </div>

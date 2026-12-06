@@ -12,6 +12,7 @@ import mongoose from "mongoose";
 import Department from "../models/Department.js";
 import { uploadsDirectory } from "../config/paths.js";
 import { isCloudinaryConfigured, uploadEmployeeImage } from "../services/cloudinaryService.js";
+    console.log("Cloudinary configured:", isCloudinaryConfigured);
 
 if (!isCloudinaryConfigured) {
     mkdirSync(uploadsDirectory, { recursive: true });
@@ -42,6 +43,9 @@ const upload = multer({
 });
 
 const storeEmployeeImage = async (req, res, next) => {
+    console.log("Image received:", !!req.file);
+    console.log("Image filename:", req.file?.originalname);
+    console.log("Cloudinary active:", isCloudinaryConfigured);
     if (!req.file || !isCloudinaryConfigured) {
         next();
         return;

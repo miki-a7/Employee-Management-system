@@ -69,16 +69,13 @@ const validateProductionEnvironment = () => {
         "MONGODB_URL",
         "JWT_KEY",
         "CLIENT_URL",
-        "CLOUDINARY_CLOUD_NAME",
-        "CLOUDINARY_API_KEY",
-        "CLOUDINARY_API_SECRET",
     ];
     const missingVariables = requiredVariables.filter((name) => !process.env[name]?.trim());
     if (missingVariables.length) {
         throw new Error(`Missing required production environment variables: ${missingVariables.join(", ")}`);
     }
     if (!isCloudinaryConfigured) {
-        throw new Error("Cloudinary is not configured for production.");
+        throw new Error("Set CLOUDINARY_URL or all three CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET variables.");
     }
 };
 

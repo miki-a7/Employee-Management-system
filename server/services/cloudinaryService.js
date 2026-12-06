@@ -1,9 +1,29 @@
 import { v2 as cloudinary } from "cloudinary";
 
+const parseCloudinaryUrl = (value) => {
+    if (!value?.trim()) return {};
+
+    try {
+        const url = new URL(value.trim());
+        if (url.protocol !== "cloudinary:" || !url.hostname) {
+            throw new Error();
+        }
+
+        return {
+            cloud_name: url.hostname,
+            api_key: decodeURIComponent(url.username),
+            api_secret: decodeURIComponent(url.password),
+        };
+    } catch {
+        throw new Error("CLOUDINARY_URL must be a valid Cloudinary URL.");
+    }
+};
+
+const urlConfiguration = parseCloudinaryUrl(process.env.CLOUDINARY_URL);
 const configuration = {
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-    api_key: process.env.CLOUDINARY_API_KEY,
-    api_secret: process.env.CLOUDINARY_API_SECRET,
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME || urlConfiguration.cloud_name,
+    api_key: process.env.CLOUDINARY_API_KEY || urlConfiguration.api_key,
+    api_secret: process.env.CLOUDINARY_API_SECRET || urlConfiguration.api_secret,
     secure: true,
 };
 
